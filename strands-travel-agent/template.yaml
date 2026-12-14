@@ -8,6 +8,12 @@ Globals:
     MemorySize: 512
     Runtime: python3.11
 
+Parameters:
+  KnowledgeBaseId:
+    Type: String
+    Description: Amazon Bedrock Knowledge Base ID
+    Default: "YOUR_KNOWLEDGE_BASE_ID_GOES_HERE"
+
 Resources:
   StrandsTravelAgentFunction:
     Type: AWS::Serverless::Function
@@ -17,7 +23,8 @@ Resources:
       Environment:
         Variables:
           SESSIONS_TABLE: !Ref SessionsTable
-          KNOWLEDGE_BASE_ID: ""  # Will be updated later
+          KNOWLEDGE_BASE_ID: !Ref KnowledgeBaseId
+          MIN_SCORE: "0.2"
       Policies:
         - AmazonBedrockFullAccess
         - DynamoDBCrudPolicy:
